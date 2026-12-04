@@ -5,7 +5,12 @@ Restyle the existing Angular portfolio with a distinctive editorial look without
 
 ## Hard constraints
 - Content is immutable: text, projects, links, images, dates, skills, section order, route names, component logic.
-- PROTECTED FILES (never edit): <the agent fills this list after its survey, e.g. data/content files, services holding content>
+- PROTECTED FILES (never edit):
+  - `src/app/cv-data.ts`
+  - `src/app/cv-pdf-base64.ts`
+  - `src/app/cv-download.service.ts`
+  - `src/app/seo.service.ts`
+  - `public/assets/profile.jpg`
 - Allowed to edit: SCSS/CSS, presentational HTML structure, design tokens, fonts, decorative elements, small presentational classes.
 - Work on branch `design/editorial-redesign`. Local commits only. No push, no merge. No secrets.
 
