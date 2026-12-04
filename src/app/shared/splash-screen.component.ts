@@ -8,19 +8,17 @@ import { cvData } from '../cv-data';
   template: `
     @if (visible()) {
       <div class="splash-screen" aria-hidden="true">
-        <h1 class="splash-name" [attr.aria-label]="cvData.shortName">
-          @for (letter of letters; track $index) {
-            <span [style.animation-delay.ms]="$index * 75">{{ letter }}</span>
-          }
-        </h1>
-        <span class="splash-rule"></span>
+        <div class="splash-content">
+          <span class="splash-mark">K</span>
+          <h1 class="splash-name" [attr.aria-label]="cvData.shortName">{{ cvData.shortName }}</h1>
+          <span class="splash-rule"></span>
+        </div>
       </div>
     }
   `
 })
 export class SplashScreenComponent {
   readonly cvData = cvData;
-  readonly letters = Array.from(cvData.shortName);
   readonly visible = signal(true);
 
   private readonly document = inject(DOCUMENT);
@@ -32,12 +30,17 @@ export class SplashScreenComponent {
     afterNextRender(() => {
       if (!isPlatformBrowser(this.platformId)) return;
 
+      if (this.document.defaultView?.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        this.visible.set(false);
+        return;
+      }
+
       const body = this.document.body;
       this.renderer.addClass(body, 'splash-active');
       const timeoutId = setTimeout(() => {
         this.visible.set(false);
         this.renderer.removeClass(body, 'splash-active');
-      }, 3000);
+      }, 1600);
 
       this.destroyRef.onDestroy(() => {
         clearTimeout(timeoutId);

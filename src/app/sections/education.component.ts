@@ -20,8 +20,14 @@ import { cvData } from '../cv-data';
           }
         </div>
         <aside class="language-note" data-reveal>
-          <p class="eyebrow">Languages</p>
-          <ul>@for (language of cvData.languages; track language) { <li>{{ language }}</li> }</ul>
+          <div>
+            <p class="eyebrow">Languages</p>
+            <ul>@for (language of cvData.languages; track language) { <li>{{ language }}</li> }</ul>
+          </div>
+          <div>
+            <p class="eyebrow">Military Status</p>
+            <p class="military-status">{{ cvData.militaryStatus }}</p>
+          </div>
         </aside>
       </div>
     </section>
